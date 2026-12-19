@@ -254,6 +254,7 @@ def main():
     ap.add_argument("--scene", type=float, default=0.27)
     ap.add_argument("--lang", default="auto")
     a = ap.parse_args()
+    a.out = os.path.abspath(os.path.expanduser(a.out))  # concat lists need absolute paths
     for t in ("ffmpeg", "ffprobe"):
         need(t)
 
